@@ -53,7 +53,7 @@ a{color:inherit}
 .nav ul a:hover{color:var(--ink);background:#e6e8e3}
 .nav ul a.cta{color:#fff;background:var(--ink)}
 .nav ul a.cta:hover{background:#2a2e34}
-@media(max-width:720px){.nav ul li:not(:last-child){display:none}}
+@media(max-width:720px){.nav ul li:nth-child(3){display:none}.nav ul a{padding:0 10px}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s,color .15s,box-shadow .15s}
@@ -159,18 +159,11 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 @media(max-width:900px){.stack{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.stack{grid-template-columns:1fr}}
 
-/* contact */
-.contact{padding:140px 0 120px}
-.contact h2{font-size:clamp(44px,8vw,104px);font-variation-settings:"wdth" 125;line-height:.95;max-width:12ch}
-.contact .intro{margin-bottom:36px}
-.contact .acts{display:flex;flex-wrap:wrap;gap:12px}
-footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media(max-width:520px){
   .wrap{padding:0 20px}
   section.band{padding:88px 0}
-  .hero .acts .btn:not(.icon),.contact .acts .btn{width:100%}
+  .hero .acts .btn:not(.icon){width:100%}
   .tg{padding:14px}
 }
 
@@ -201,7 +194,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#stack">Tools</a></li>
-        <li><a class="cta" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
   </div>
@@ -315,9 +307,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div class="when">Dec 2024 to Jun 2025</div>
       <div class="what"><h3>AI/ML engineer, computer vision</h3><div class="org">Hailo.AI, EU</div>
         <ul><li>Image classification for low-power edge chips with PyTorch and ONNX.</li><li>Fine-tuned TensorFlow, Keras and YOLO models.</li><li>Worked with embedded engineers on the inference pipeline and built the team's daily test report.</li></ul></div>
-      <div class="when">2023 to 2027</div>
-      <div class="what"><h3>BSc in Automation and Control</h3><div class="org">Kazakh-British Technical University, Almaty</div>
-        <ul><li>Control systems, industrial automation, robotics and estimation.</li></ul></div>
       <div class="when">2023 and 2024</div>
       <div class="what"><h3>nFactorial Incubator</h3><div class="org">Admitted twice by competition</div>
         <ul><li>Full-stack development and product work; shipped two apps with AI inside.</li></ul></div>
@@ -341,22 +330,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </section>
 
-<section class="contact" id="contact" aria-labelledby="c-h">
-  <div class="wrap">
-    <h2 id="c-h">Have something to build?</h2>
-    <p class="intro">Open to roles, internships and projects in ML, computer vision, back end, front end and data.</p>
-    <div class="acts">
-      <button class="btn main" id="mail" type="button" data-u="alibekzhazit05" data-d="gmail.com">Copy my email</button>
-      <a class="btn" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn" href="https://github.com/aribekkuu" target="_blank" rel="noopener">Browse my GitHub</a>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer>
-  <div class="wrap"><span>© 2026 aribekkuu, Almaty</span><span>Made by hand, deployed on GitHub Pages</span></div>
-</footer>
 
 <script>
 (function(){
@@ -459,8 +434,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ done(label); }, function(){ done(text); });
     else done(text);
   }
-  var m = document.getElementById('mail');
-  m.addEventListener('click', function(){ var e = m.dataset.u + '@' + m.dataset.d; copy(m, e, 'Copied ' + e); });
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click', function(){ copy(b, b.dataset.copy, 'Copied'); });
   });
