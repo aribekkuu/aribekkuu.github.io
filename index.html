@@ -132,6 +132,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 .prow h3{margin:0;font-size:22px;font-weight:700;font-variation-settings:"wdth" 108;letter-spacing:-.01em;line-height:1.2}
 .prow .yr{color:var(--muted);font-size:14px;margin-top:6px}
 .prow p{margin:0 0 12px}
+.prow code{font:14px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 12.5px var(--mono);color:var(--muted)}
 .flow b{font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
 .flow svg{width:14px;height:14px;color:#9aa0a6}
@@ -234,63 +235,71 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <section class="band" id="projects" aria-labelledby="proj-h">
   <div class="wrap">
     <h2 id="proj-h">Projects</h2>
-    <p class="intro">Vision, speech and robotics work, each with what goes in and what comes out.</p>
+    <p class="intro">Control systems, vision, trading, networking and agents. Each with what goes in and what comes out.</p>
     <div class="plist">
       <article class="prow">
-        <div><h3>Hand-gesture TurtleBot</h3><div class="yr">2025</div></div>
+        <div><h3>Digital twin of the Claus process</h3><div class="yr">BSc thesis, 2026</div></div>
         <div>
-          <p>Drives a TurtleBot with hand gestures in real time. MediaPipe and OpenCV find the hand, a TensorFlow model trained on my own recordings names the gesture, ROS moves the robot.</p>
-          <div class="flow"><b>camera frame</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>hand landmarks</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>gesture</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>velocity command</b></div>
+          <p>A dynamic twin of sulphur recovery from acid gas in Honeywell UniSim Design. I identify a third-order transfer function from I/O data in MATLAB, find which variables drive the tail-gas H<sub>2</sub>S/SO<sub>2</sub> ratio, and run the control system in Honeywell Experion PKS against the model.</p>
+          <div class="flow"><b>plant I/O data</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>transfer function</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>control loop</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>H₂S/SO₂ ratio</b></div>
         </div>
-        <div class="side">MediaPipe, OpenCV, TensorFlow, ROS</div>
+        <div class="side">UniSim Design, Experion PKS, MATLAB</div>
+      </article>
+      <article class="prow">
+        <div><h3>3D mesh part segmentation</h3><div class="yr">2026</div></div>
+        <div>
+          <p>Splits a 3D model into meaningful parts like a head, a wheel or a door. The mesh is rendered from several angles, SAM2 masks each view, and the masks are voted back onto the mesh faces. A React and three.js viewer shows the result.</p>
+          <div class="flow"><b>3D mesh</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>multi-view renders</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>SAM2 masks</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>labelled parts</b></div>
+        </div>
+        <div class="side">Python, SAM2, moderngl, React, three.js</div>
+      </article>
+      <article class="prow">
+        <div><h3>TCN trading strategy</h3><div class="yr">2026</div></div>
+        <div>
+          <p>A causal temporal convolutional network predicts whether tomorrow's return is positive. The calibrated probability becomes a volatility-targeted position, tested in a walk-forward backtest with trading costs.</p>
+          <div class="flow"><b>64-day features</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>TCN</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>calibrated probability</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>position size</b></div>
+        </div>
+        <div class="side">PyTorch, pandas, pytest<br><a href="https://github.com/aribekkuu/tcn-trader" target="_blank" rel="noopener">Read the code</a></div>
+      </article>
+      <article class="prow">
+        <div><h3>termchat</h3><div class="yr">2026</div></div>
+        <div>
+          <p>A multi-user chat in the terminal on plain sockets and threads, standard library only. Others join with <code>nc</code> or <code>openssl</code>, nothing to install. Private messages, kick, password, TLS and input sanitizing, covered by 31 tests on real sockets.</p>
+          <div class="flow"><b>nc / openssl</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>socket server</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>threads per client</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>live chat</b></div>
+        </div>
+        <div class="side">Python, sockets, TLS<br><a href="https://github.com/aribekkuu/termchat" target="_blank" rel="noopener">Read the code</a></div>
       </article>
       <article class="prow">
         <div><h3>NoteTaker AI</h3><div class="yr">2025</div></div>
         <div>
-          <p>Joins the recording of a Teams, Zoom or Meet call, separates speakers and returns a summary with a task list. Errors land in Telegram so I see them before users do.</p>
+          <p>Takes the recording of a Teams, Zoom or Meet call, separates speakers and returns a summary with a task list. Errors land in Telegram so I see them before users do.</p>
           <div class="flow"><b>meeting audio</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>transcript by speaker</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>summary and tasks</b></div>
         </div>
         <div class="side">Google ADK, Gemini, Whisper, FastAPI<br><a href="https://github.com/aribekkuu/NoteTakerAI" target="_blank" rel="noopener">Read the code</a></div>
       </article>
       <article class="prow">
-        <div><h3>People in a zone</h3><div class="yr">2024</div></div>
+        <div><h3>People in a zone</h3><div class="yr">2025</div></div>
         <div>
-          <p>Tracks people across video and counts who steps into a polygon you draw on the frame. The base of a security zone tracker I am building now.</p>
+          <p>Tracks people across video and counts who steps into a polygon you draw on the frame.</p>
           <div class="flow"><b>video</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>detect and track</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>zone entries</b></div>
         </div>
         <div class="side">YOLO, OpenCV, Python<br><a href="https://github.com/aribekkuu/human-tracking-in-polygon-zone" target="_blank" rel="noopener">Read the code</a></div>
       </article>
       <article class="prow">
-        <div><h3>Trash recognition</h3><div class="yr">2024</div></div>
+        <div><h3>Face recognition</h3><div class="yr">2025</div></div>
         <div>
-          <p>A YOLOv8 detector that finds and sorts waste, made for a robotics and estimation course.</p>
-          <div class="flow"><b>photo</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>boxes and waste class</b></div>
-        </div>
-        <div class="side">YOLOv8, PyTorch<br><a href="https://github.com/aribekkuu/trash-recognition-model" target="_blank" rel="noopener">Read the code</a></div>
-      </article>
-      <article class="prow">
-        <div><h3>Face recognition</h3><div class="yr">2024</div></div>
-        <div>
-          <p>Two takes on the same problem: a classic OpenCV pipeline and a DeepFace classifier for identity and attributes.</p>
+          <p>Recognises who is in the photo and estimates face attributes with DeepFace.</p>
           <div class="flow"><b>face crop</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>embedding</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>identity</b></div>
         </div>
-        <div class="side">DeepFace, OpenCV<br><a href="https://github.com/aribekkuu/face_recognition_classification_deepface" target="_blank" rel="noopener">Read the code</a></div>
+        <div class="side">DeepFace, OpenCV, Python<br><a href="https://github.com/aribekkuu/face_recognition_classification_deepface" target="_blank" rel="noopener">Read the code</a></div>
       </article>
       <article class="prow">
         <div><h3>Aqyl AI</h3><div class="yr">2024</div></div>
         <div>
-          <p>A chatbot for a Kazakh language school. It talks with a learner, estimates their level and suggests a course and a plan.</p>
+          <p>A chatbot and website for a Kazakh language platform. It talks with a learner, estimates their level and recommends courses.</p>
           <div class="flow"><b>chat</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>level estimate</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>course plan</b></div>
         </div>
-        <div class="side">Gemini API, JavaScript, Python</div>
-      </article>
-      <article class="prow">
-        <div><h3>Fetal health</h3><div class="yr">2024</div></div>
-        <div>
-          <p>Classifies cardiotocography records as normal, suspect or pathological. My end-of-term machine learning project.</p>
-          <div class="flow"><b>CTG features</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><b>three classes</b></div>
-        </div>
-        <div class="side">scikit-learn, pandas<br><a href="https://github.com/aribekkuu/Fetal-Health-Classification" target="_blank" rel="noopener">Read the code</a></div>
+        <div class="side">JavaScript, Python, Gemini API</div>
       </article>
     </div>
   </div>
