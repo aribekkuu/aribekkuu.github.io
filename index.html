@@ -9,20 +9,20 @@
 <meta property="og:description" content="ML, computer vision, back end, front end, data science and electrical engineering. Almaty, Kazakhstan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aribekkuu.github.io/">
-<meta name="theme-color" content="#f2f3f0">
+<meta name="theme-color" content="#0d0f12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121417'/><path d='M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6' stroke='%23f5c400' stroke-width='2.4' fill='none'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#f2f3f0;   /* cool paper */
-  --surface:#ffffff;
-  --ink:#121417;
-  --muted:#5b6168;
-  --line:#d8dbd5;
+  --ground:#0d0f12;
+  --surface:#171a1f;
+  --ink:#e9ebee;
+  --muted:#8d949d;
+  --line:#262a31;
   --box:#f5c400;      /* detection-box yellow, strokes and label fills only */
-  --cobalt:#2340e6;   /* links and the main button */
+  --cobalt:#4466ff;
   --night:#14171b;    /* the one dark band */
   --sans:"Archivo",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -50,7 +50,7 @@ a{color:inherit}
 .mark svg{width:26px;height:26px}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;transition:color .15s,background .15s}
-.nav ul a:hover{color:var(--ink);background:#e6e8e3}
+.nav ul a:hover{color:var(--ink);background:#1b1f25}
 .nav ul a.cta{color:#fff;background:var(--ink)}
 .nav ul a.cta:hover{background:#2a2e34}
 @media(max-width:720px){.nav ul li:nth-child(3){display:none}.nav ul a{padding:0 10px}}
@@ -60,13 +60,13 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px var(--ink)}
 .btn:active{transform:translateY(1px);box-shadow:none}
 .btn.main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.btn.main:hover{box-shadow:0 6px 0 -2px #142a9c}
+.btn.main:hover{box-shadow:0 6px 0 -2px #1f37b8}
 .btn svg{width:18px;height:18px}
 .btn.icon{width:48px;padding:0}
 .btn.icon svg{width:20px;height:20px}
 
 /* hero */
-.hero{min-height:min(calc(100svh - 68px),940px);display:flex;align-items:center;padding:40px 0 56px;position:relative}
+.hero{min-height:min(calc(100svh - 68px),860px);display:flex;align-items:center;padding:32px 0 24px;position:relative}
 .hero .wrap{width:100%}
 .hero .where{font-size:16px;color:var(--muted);margin:0 0 26px}
 .hero h1{margin:0;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(52px,10.4vw,148px);line-height:1;letter-spacing:-.035em}
@@ -80,7 +80,7 @@ a{color:inherit}
 /* detection boxes */
 .det{position:absolute;pointer-events:none;border:2.5px solid var(--box);border-radius:3px;opacity:0;transition:opacity .25s}
 .det.on{opacity:1}
-.det i{position:absolute;left:-2.5px;bottom:100%;background:var(--box);color:var(--ink);font:500 13px/1 var(--mono);letter-spacing:0;font-variation-settings:normal;font-style:normal;padding:5px 7px 4px;white-space:nowrap;border-radius:3px 3px 0 0}
+.det i{position:absolute;left:-2.5px;bottom:100%;background:var(--box);color:#121417;font:500 13px/1 var(--mono);letter-spacing:0;font-variation-settings:normal;font-style:normal;padding:5px 7px 4px;white-space:nowrap;border-radius:3px 3px 0 0}
 .det.below i{bottom:auto;top:100%;border-radius:0 0 3px 3px;padding:4px 7px 5px}
 .det.scan{animation:lock .9s cubic-bezier(.2,.8,.2,1) both}
 .det.relock{animation:relock .5s cubic-bezier(.2,.8,.2,1) both}
@@ -94,9 +94,10 @@ a{color:inherit}
 @media(hover:none){.crosshair{display:none}}
 
 /* sections */
-section.band{padding:120px 0}
+section.band{padding:64px 0}
+h2{margin-bottom:24px}
 h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.025em;margin:0 0 18px}
-.intro{color:var(--muted);font-size:19px;max-width:600px;margin:0 0 56px}
+.intro{color:var(--muted);font-size:19px;max-width:600px;margin:0 0 36px}
 
 /* featured: dark band */
 .dark{background:var(--night);color:#e9ebee}
@@ -135,7 +136,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 .prow code{font:14px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 12.5px var(--mono);color:var(--muted)}
 .flow b{font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
-.flow svg{width:14px;height:14px;color:#9aa0a6}
+.flow svg{width:14px;height:14px;color:#5d646d}
 .prow .side{font-size:14px;color:var(--muted)}
 .prow .side a{display:inline-flex;align-items:center;min-height:44px;color:var(--cobalt);font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s}
 .prow .side a:hover{background-size:100% 1.5px}
@@ -162,7 +163,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 
 @media(max-width:520px){
   .wrap{padding:0 20px}
-  section.band{padding:88px 0}
+  section.band{padding:48px 0}
   .hero .acts .btn:not(.icon){width:100%}
   .tg{padding:14px}
 }
@@ -186,7 +187,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="aribekkuu, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121417"/><path d="M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6" stroke="#f5c400" stroke-width="2.4" fill="none"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d2127"/><path d="M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6" stroke="#f5c400" stroke-width="2.4" fill="none"/></svg>
       aribekkuu
     </a>
     <nav aria-label="Sections">
@@ -388,12 +389,12 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
         if (p.x<-20) p.x=W+20; if (p.x>W+20) p.x=-20; if (p.y<-20) p.y=H+20; if (p.y>H+20) p.y=-20;
         dx = mouse.x-p.x; dy = mouse.y-p.y; d = Math.sqrt(dx*dx+dy*dy);
         if (d<180){ if(!reduce){ p.x += dx*.004; p.y += dy*.004; }
-          ctx.strokeStyle='rgba(35,64,230,'+(0.28*(1-d/180))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+          ctx.strokeStyle='rgba(68,102,255,'+(0.45*(1-d/180))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
         for (j=i+1;j<pts.length;j++){
           q = pts[j]; dx=p.x-q.x; dy=p.y-q.y; d=dx*dx+dy*dy;
-          if (d<L*L){ d=Math.sqrt(d); ctx.strokeStyle='rgba(18,20,23,'+(0.11*(1-d/L))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+          if (d<L*L){ d=Math.sqrt(d); ctx.strokeStyle='rgba(233,235,238,'+(0.09*(1-d/L))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
         }
-        ctx.fillStyle='rgba(18,20,23,.32)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+        ctx.fillStyle='rgba(233,235,238,.38)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
       }
       for (i=boxes.length-1;i>=0;i--){
         var b = boxes[i]; b.t += dt;
