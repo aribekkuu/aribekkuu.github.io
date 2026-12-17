@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aribekkuu.github.io/">
 <meta name="theme-color" content="#0d0f12">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121417'/><path d='M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6' stroke='%23f5c400' stroke-width='2.4' fill='none'/></svg>">
+<link rel="icon" href="avatar.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -47,7 +48,7 @@ a{color:inherit}
 .nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.2px}
-.mark svg{width:26px;height:26px}
+.mark img{width:34px;height:34px;border-radius:9px;filter:invert(1);object-fit:cover}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;transition:color .15s,background .15s}
 .nav ul a:hover{color:var(--ink);background:#1b1f25}
@@ -187,7 +188,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="aribekkuu, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d2127"/><path d="M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6" stroke="#f5c400" stroke-width="2.4" fill="none"/></svg>
+      <img src="avatar.jpg" alt="" width="34" height="34">
       aribekkuu
     </a>
     <nav aria-label="Sections">
@@ -209,9 +210,9 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
     <p class="lede">I build the whole thing: train the model, write the back end, ship the front end, dig through the data and, if it comes to that, wire the hardware. Machine learning, computer vision, web, data science and electrical work.</p>
     <div class="acts">
       <a class="btn main" href="#work">See my projects</a>
-      <a class="btn" href="https://github.com/aribekkuu" target="_blank" rel="noopener">
+      <a class="btn icon" href="https://github.com/aribekkuu" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub</a>
+        </a>
       <a class="btn icon" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
       <a class="btn icon" href="https://x.com/FilGoffer" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"/></svg></a>
       <a class="btn icon" href="https://t.me/aribekkuu" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.9 3.6 20.3 20.6c-.27 1.2-.98 1.5-1.98.93l-5.48-4.04-2.64 2.55c-.3.29-.54.54-1.1.54l.39-5.58L19.65 5.8c.44-.39-.1-.61-.68-.22L6.33 13.53.9 11.83c-1.18-.37-1.2-1.18.25-1.75L22.4 1.9c.98-.36 1.84.23 1.5 1.7Z"/></svg></a>
