@@ -9,6 +9,9 @@
 <meta property="og:description" content="ML, computer vision, back end, front end, data science and electrical engineering. Almaty, Kazakhstan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aribekkuu.github.io/">
+<meta property="og:image" content="https://aribekkuu.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="aribekkuu">
 <meta name="theme-color" content="#0d0f12">
 <link rel="icon" href="avatar.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="avatar.jpg">
@@ -20,17 +23,18 @@
   --ground:#0d0f12;
   --surface:#171a1f;
   --ink:#e9ebee;
-  --muted:#8d949d;
+  --muted:#a7aeb7;
   --line:#262a31;
   --box:#f5c400;      /* detection-box yellow, strokes and label fills only */
   --cobalt:#4466ff;
+  --link:#8fa6ff;
   --night:#14171b;    /* the one dark band */
   --sans:"Archivo",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --r:14px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 html{background:var(--ground)}
@@ -38,7 +42,9 @@ body{background:transparent}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 85%)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+section:focus{outline:none}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.prow .side a:focus-visible{outline:2px solid #fff;outline-offset:2px;background-size:100% 1.5px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:50}
 .skip:focus{top:12px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
@@ -47,9 +53,9 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.2px}
+.mark{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.2px}
 .mark img{width:34px;height:34px;border-radius:9px;object-fit:cover}
-.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0 -14px 0 0;padding:0}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;transition:color .15s,background .15s}
 .nav ul a:hover{color:var(--ink);background:#1b1f25}
 .nav ul a.cta{color:#fff;background:var(--ink)}
@@ -70,7 +76,7 @@ a{color:inherit}
 .hero{min-height:min(calc(100svh - 68px),860px);display:flex;align-items:center;padding:32px 0 24px;position:relative}
 .hero .wrap{width:100%}
 .hero .where{font-size:16px;color:var(--muted);margin:0 0 26px}
-.hero h1{margin:0;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(52px,10.4vw,148px);line-height:1;letter-spacing:-.035em}
+.hero h1{margin:0;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(40px,10.4vw,148px);line-height:1;letter-spacing:-.035em}
 .hero h1 span+br+span{margin-top:.1em}
 .hero h1 span{display:inline-block;position:relative}
 .hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:640px;margin:38px 0 34px}
@@ -131,7 +137,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 /* project list */
 .plist{border-top:1.5px solid var(--ink)}
 .prow{display:grid;grid-template-columns:200px 1fr 230px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
-.prow h3{margin:0;font-size:22px;font-weight:700;font-variation-settings:"wdth" 108;letter-spacing:-.01em;line-height:1.2}
+.prow h3{margin:0;font-size:20px;font-weight:700;font-variation-settings:"wdth" 108;letter-spacing:-.01em;line-height:1.2}
 .prow .yr{color:var(--muted);font-size:14px;margin-top:6px}
 .prow p{margin:0 0 12px}
 .prow code{font:14px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
@@ -139,7 +145,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 .flow b{font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
 .flow svg{width:14px;height:14px;color:#5d646d}
 .prow .side{font-size:14px;color:var(--muted)}
-.prow .side a{display:inline-flex;align-items:center;min-height:44px;color:var(--cobalt);font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s}
+.prow .side a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s}
 .prow .side a:hover{background-size:100% 1.5px}
 @media(max-width:900px){.prow{grid-template-columns:1fr;gap:12px}}
 
@@ -156,7 +162,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 /* stack */
 .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1.5px solid var(--ink)}
 .stack div{padding:24px 24px 24px 0}
-.stack h3{font-size:16px;font-weight:700;margin:0 0 10px}
+.stack h3{font-size:20px;font-weight:700;margin:0 0 10px}
 .stack p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
 @media(max-width:900px){.stack{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.stack{grid-template-columns:1fr}}
@@ -209,7 +215,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
     <h1><span id="n1">aribekkuu</span></h1>
     <p class="lede">I build the whole thing: train the model, write the back end, ship the front end, dig through the data and, if it comes to that, wire the hardware. Machine learning, computer vision, web, data science and electrical work.</p>
     <div class="acts">
-      <a class="btn main" href="#work">See my projects</a>
+      <a class="btn main" href="#projects">See my projects</a>
       <a class="btn icon" href="https://github.com/aribekkuu" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         </a>
@@ -363,9 +369,9 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
       if (reduce) { lab.textContent = label; return; }
       var iv = setInterval(function(){ lab.textContent = label.slice(0, ++k); if (k >= label.length) clearInterval(iv); }, 35);
       var c = 0;
-      setInterval(function(){
+      var cyc = setInterval(function(){
         if (document.hidden) return;
-        c = (c + 1) % classes.length; var t = classes[c], j = 0;
+        c = c + 1; if (c >= classes.length - 1) clearInterval(cyc); var t = classes[c], j = 0;
         b.classList.remove('scan','relock'); void b.offsetWidth; b.classList.add('relock');
         var tv = setInterval(function(){ lab.textContent = t.slice(0, ++j); if (j >= t.length) clearInterval(tv); }, 28);
       }, 2600);
@@ -432,6 +438,16 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
     var r = hero.getBoundingClientRect();
     ch.style.setProperty('--x', (e.clientX - r.left) + 'px');
     ch.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+
+  // smooth scroll only for in-page link clicks (keyboard focus jumps instantly)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+      history.replaceState(null, '', a.getAttribute('href'));
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
+    });
   });
 
   // nav border after scrolling
