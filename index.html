@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibek Zhazit · ML / Computer Vision Engineer</title>
+<meta name="description" content="Alibek Zhazit, ML and computer vision engineer from Almaty. Face recognition, document verification, edge AI, AI agents.">
+<meta property="og:title" content="Alibek Zhazit · ML / Computer Vision Engineer">
+<meta property="og:description" content="Face recognition, document verification, edge AI and AI agents. Almaty, Kazakhstan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23051510'>AZ</text></svg>">
+<style>
+  :root{
+    --bg:#0b0d10; --bg2:#11151a; --card:#141920; --line:#222a33;
+    --text:#e6e9ee; --muted:#8b95a3; --accent:#10b981; --accent2:#38bdf8;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font:700 15px var(--mono);text-decoration:none;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:22px}
+  .links a{text-decoration:none;color:var(--muted);font-size:14px}
+  .links a:hover{color:var(--text)}
+  @media(max-width:640px){.links{gap:14px}.links a:nth-child(n+4){display:none}}
+  /* hero */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:
+    radial-gradient(600px 300px at 80% 10%,rgba(16,185,129,.13),transparent 70%),
+    radial-gradient(500px 260px at 10% 90%,rgba(56,189,248,.08),transparent 70%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;position:relative}
+  .tag{display:inline-flex;align-items:center;gap:8px;font:13px var(--mono);color:var(--accent);border:1px solid rgba(16,185,129,.35);padding:5px 12px;border-radius:99px;margin-bottom:22px}
+  .tag i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(38px,6vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--muted);max-width:600px;margin:0 0 30px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--text);font-family:inherit}
+  .btn:hover{border-color:#334050}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#04130d}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .avatar{width:220px;height:220px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,#123,#0d2a22);display:grid;place-items:center;font:700 64px var(--mono);color:var(--accent);position:relative;overflow:hidden}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .avatar:after{content:"";position:absolute;inset:18%;border:2px solid var(--accent);border-radius:6px;opacity:.55;clip-path:polygon(0 0,22% 0,22% 4%,4% 4%,4% 22%,0 22%,0 78%,4% 78%,4% 96%,22% 96%,22% 100%,78% 100%,78% 96%,96% 96%,96% 78%,100% 78%,100% 22%,96% 22%,96% 4%,78% 4%,78% 0,100% 0,100% 100%,0 100%)}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.avatar{width:150px;height:150px;font-size:44px;order:-1}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px;position:relative}
+  .stats div{background:var(--bg2);padding:18px 20px}
+  .stats b{display:block;font:700 22px var(--mono)}
+  .stats span{color:var(--muted);font-size:13px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .kicker{font:13px var(--mono);color:var(--accent);margin-bottom:8px}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 40px;max-width:620px}
+  /* about */
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .about p{margin:0 0 16px;color:#c5ccd6}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .box h3{margin:0 0 12px;font-size:15px;font-family:var(--mono);color:var(--muted);font-weight:500}
+  .box ul{margin:0;padding:0;list-style:none}
+  .box li{padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+  .box li:last-child{border:0}
+  .box li:before{content:"▸";position:absolute;left:0;color:var(--accent)}
+  @media(max-width:760px){.about{grid-template-columns:1fr}}
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:#2f3b48;transform:translateY(-2px)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .card .cat{font:12px var(--mono);color:var(--accent2);text-transform:uppercase;letter-spacing:1px}
+  .card .yr{font:12px var(--mono);color:var(--muted)}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0 0 16px;color:#b7bfca;font-size:15px;flex:1}
+  .flow{font:12px var(--mono);color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:16px}
+  .flow b{color:var(--text);font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font:12px var(--mono);padding:3px 9px;border-radius:6px;background:#1b222b;color:#aeb8c4;border:1px solid var(--line)}
+  .card .more{margin-top:16px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}
+  .card .more:hover{text-decoration:underline}
+  .card.feat{grid-column:1/-1;background:linear-gradient(135deg,#132019,#141920 60%);border-color:#1f3a2f}
+  /* timeline */
+  .tl{position:relative;padding-left:28px}
+  .tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .item{position:relative;margin-bottom:36px}
+  .item:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .item .when{font:13px var(--mono);color:var(--muted)}
+  .item h3{margin:4px 0 2px;font-size:19px}
+  .item .org{color:var(--accent2);font-size:15px;margin-bottom:10px}
+  .item ul{margin:0;padding-left:18px;color:#b7bfca;font-size:15px}
+  .item li{margin-bottom:4px}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .skills .box .chips{gap:7px}
+  /* contact */
+  .contact{text-align:center;padding:96px 0}
+  .contact h2{font-size:clamp(30px,5vw,44px)}
+  .contact .sub{margin:0 auto 32px}
+  .contact .btns{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--muted)}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">alibek<span>.</span>zhazit</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="tag"><i></i>Open to ML / CV roles and projects</div>
+        <h1>I teach machines<br>to <em>see</em> and <em>decide</em>.</h1>
+        <p class="lead">ML engineer from Almaty focused on computer vision: face recognition, document verification and models that run on low-power edge chips. Lately also building AI agents that work 24/7.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn" href="https://github.com/aribekkuu" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">AZ<img src="photo.jpg" alt="" onerror="this.remove()"></div>
+    </div>
+    <div class="stats">
+      <div><b>ML / CV</b><span>main focus</span></div>
+      <div><b>2</b><span>computer vision roles</span></div>
+      <div><b>25+</b><span>public repos</span></div>
+      <div><b>KBTU '27</b><span>Automation &amp; Control</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">// projects</div>
+    <h2>Things I built</h2>
+    <p class="sub">End-to-end systems: what goes in, what comes out, and what runs in between.</p>
+
+    <div class="grid">
+      <article class="card feat reveal">
+        <div class="top"><span class="cat">agents · automation</span><span class="yr">2026</span></div>
+        <h3>News Radar + X-post agent</h3>
+        <div class="flow"><b>76 feeds</b> → dedupe &amp; rank → <b>instant alerts</b> → Gemini agent → <b>post drafts in Telegram</b></div>
+        <p>A Telegram bot that watches Reuters, AP, Bloomberg, FT and 70+ other sources across 11 niches, sends instant alerts from trusted outlets and flags breaking stories. An AI agent then judges each story, writes expert and informal post drafts with threads, and adds a fitting quote only after verifying it on Wikiquote. Runs 24/7 in Docker.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Telegram Bot API</span><span class="chip">Docker</span><span class="chip">RSS</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">vision + robotics</span><span class="yr">2025</span></div>
+        <h3>Hand-Gesture TurtleBot</h3>
+        <div class="flow"><b>camera</b> → landmarks → gesture class → <b>ROS command</b></div>
+        <p>Drives a TurtleBot with hand gestures in real time. MediaPipe and OpenCV find the hand, a TensorFlow model trained on my own data classifies the gesture.</p>
+        <div class="chips"><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">ROS</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">speech + agents</span><span class="yr">2025</span></div>
+        <h3>NoteTaker AI</h3>
+        <div class="flow"><b>meeting audio</b> → transcript + speakers → <b>summary &amp; tasks</b></div>
+        <p>Agent for Teams, Zoom and Meet calls: transcription with speaker diarization, structured summaries and task lists, Streamlit chat, error reports to Telegram.</p>
+        <div class="chips"><span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">Whisper</span><span class="chip">FastAPI</span></div>
+        <a class="more" href="https://github.com/aribekkuu/NoteTakerAI" target="_blank" rel="noopener">View code →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">object detection</span><span class="yr">2024</span></div>
+        <h3>Trash Recognition</h3>
+        <div class="flow"><b>image</b> → YOLOv8 → <b>waste class + box</b></div>
+        <p>YOLOv8 model that detects and classifies waste for a robotics and estimation course project.</p>
+        <div class="chips"><span class="chip">YOLOv8</span><span class="chip">PyTorch</span><span class="chip">Jupyter</span></div>
+        <a class="more" href="https://github.com/aribekkuu/trash-recognition-model" target="_blank" rel="noopener">View code →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">video analytics</span><span class="yr">2024</span></div>
+        <h3>Human Tracking in Zones</h3>
+        <div class="flow"><b>video</b> → detect → track → <b>who entered the zone</b></div>
+        <p>Detects and tracks people in video and counts who enters a user-defined polygon zone, the base of a security-zone tracker.</p>
+        <div class="chips"><span class="chip">YOLO</span><span class="chip">Python</span><span class="chip">OpenCV</span></div>
+        <a class="more" href="https://github.com/aribekkuu/human-tracking-in-polygon-zone" target="_blank" rel="noopener">View code →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">biometrics</span><span class="yr">2024</span></div>
+        <h3>Face Recognition</h3>
+        <div class="flow"><b>face</b> → embedding → <b>identity / attributes</b></div>
+        <p>Two takes on face recognition: a classic OpenCV pipeline and a DeepFace-based classifier for identity and attributes.</p>
+        <div class="chips"><span class="chip">DeepFace</span><span class="chip">OpenCV</span><span class="chip">Python</span></div>
+        <a class="more" href="https://github.com/aribekkuu/face_recognition_classification_deepface" target="_blank" rel="noopener">View code →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">LLM · EdTech</span><span class="yr">2024</span></div>
+        <h3>Aqyl AI</h3>
+        <div class="flow"><b>learner chat</b> → level estimate → <b>course plan</b></div>
+        <p>Chatbot for a Kazakh language platform that assesses a learner's level and recommends courses, with an admin dashboard and onboarding.</p>
+        <div class="chips"><span class="chip">Gemini API</span><span class="chip">JavaScript</span><span class="chip">Python</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="cat">ML · health</span><span class="yr">2024</span></div>
+        <h3>Fetal Health Classification</h3>
+        <div class="flow"><b>CTG features</b> → models → <b>normal / suspect / pathological</b></div>
+        <p>End-term ML project: classifying fetal health from cardiotocography data, comparing several models.</p>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">Jupyter</span></div>
+        <a class="more" href="https://github.com/aribekkuu/Fetal-Health-Classification" target="_blank" rel="noopener">View code →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">// experience</div>
+    <h2>Experience &amp; education</h2>
+    <p class="sub">Newest first.</p>
+    <div class="tl">
+      <div class="item reveal">
+        <div class="when">Nov 2025 – Feb 2026</div>
+        <h3>ML Engineer / Back-end Developer</h3>
+        <div class="org">Biometric Vision Inc., Almaty</div>
+        <ul>
+          <li>Developed and fine-tuned models for biometric identification: face recognition and document verification.</li>
+          <li>Built and optimized CNN pipelines for face detection, verification and matching.</li>
+          <li>Prepared image and document datasets, evaluated models and analyzed errors.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Dec 2024 – Jun 2025</div>
+        <h3>AI/ML Engineer, Computer Vision</h3>
+        <div class="org">Hailo.AI, EU</div>
+        <ul>
+          <li>Edge AI image classification on low-power devices with PyTorch and ONNX.</li>
+          <li>Built and fine-tuned classification models with TensorFlow/Keras and YOLO.</li>
+          <li>Worked with embedded engineers on inference pipeline optimization; built a daily test report.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">2023 – 2027</div>
+        <h3>B.Sc. Automation and Control</h3>
+        <div class="org">Kazakh-British Technical University, Almaty</div>
+        <ul><li>Control systems, industrial automation, robotics and estimation.</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">2023 · 2024</div>
+        <h3>nFactorial Incubator</h3>
+        <div class="org">Selected twice, competitive admission</div>
+        <ul><li>Full-stack development and product thinking; built two apps with integrated AI.</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">2019 – 2023</div>
+        <h3>Assistant Chief Electrician / Fullstack Developer</h3>
+        <div class="org">Climate Control, Atyrau</div>
+        <ul>
+          <li>Installed and maintained HVAC and ventilation systems, including wiring and setup.</li>
+          <li>Built a web product with admin panel, catalog, real-time chat (WebSockets) and an AI assistant.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">// skills</div>
+    <h2>Stack</h2>
+    <p class="sub">Computer vision first, then everything that gets a model into production.</p>
+    <div class="skills">
+      <div class="box reveal"><h3>computer vision</h3><div class="chips"><span class="chip">Face detection</span><span class="chip">Face verification</span><span class="chip">Document verification</span><span class="chip">Classification</span><span class="chip">Object detection</span><span class="chip">Tracking</span></div></div>
+      <div class="box reveal"><h3>ml frameworks</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">ONNX</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">Whisper</span></div></div>
+      <div class="box reveal"><h3>backend &amp; agents</h3><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Docker</span><span class="chip">Gemini API</span><span class="chip">Google ADK</span><span class="chip">LiteLLM</span></div></div>
+      <div class="box reveal"><h3>robotics &amp; other</h3><div class="chips"><span class="chip">ROS</span><span class="chip">PLC</span><span class="chip">SCADA</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">React</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">// about</div>
+    <h2>From wires to weights</h2>
+    <div class="about">
+      <div>
+        <p>I study Automation and Control at KBTU and work on machine learning for computer vision: face recognition and document verification for biometric identification, and image classifiers that run on low-power edge chips.</p>
+        <p>Before ML I spent four years in electrical and HVAC field work, then built full-stack products with real-time chat and AI assistants. So I care how a model behaves on real hardware and real data, not just in a notebook.</p>
+      </div>
+      <div class="box">
+        <h3>what I build</h3>
+        <ul>
+          <li>CNN pipelines for face detection and matching</li>
+          <li>Document verification for ID checks</li>
+          <li>Edge-ready classifiers (PyTorch → ONNX)</li>
+          <li>AI agents and bots that run 24/7</li>
+          <li>FastAPI backends around models</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker">// contact</div>
+    <h2>Need a model that sees?</h2>
+    <p class="sub">Open to ML and computer vision roles, internships and project work.</p>
+    <div class="btns">
+      <button class="btn primary" id="mail" type="button" data-u="alibekzhazit05" data-d="gmail.com">Copy email</button>
+      <a class="btn" href="https://github.com/aribekkuu" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Alibek Zhazit · Almaty, Kazakhstan</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // email is assembled in JS so simple scrapers don't pick it up
+  var m = document.getElementById('mail');
+  m.addEventListener('click', function () {
+    var e = m.dataset.u + '@' + m.dataset.d;
+    var done = function (t) { m.textContent = t; setTimeout(function () { m.textContent = 'Copy email'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(e).then(function () { done('Copied: ' + e); }, function () { done(e); });
+    else done(e);
+  });
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>
