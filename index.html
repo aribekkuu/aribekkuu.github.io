@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aribekkuu, computer vision engineer</title>
-<meta name="description" content="aribekkuu builds face recognition, document verification and edge vision models, and AI agents that run around the clock. Almaty, Kazakhstan.">
-<meta property="og:title" content="aribekkuu, computer vision engineer">
-<meta property="og:description" content="Face recognition, document verification, edge vision models and AI agents. Almaty, Kazakhstan.">
+<title>aribekkuu, engineer</title>
+<meta name="description" content="aribekkuu: ML, computer vision, back end, front end, data science and electrical engineering. Almaty, Kazakhstan.">
+<meta property="og:title" content="aribekkuu, engineer">
+<meta property="og:description" content="ML, computer vision, back end, front end, data science and electrical engineering. Almaty, Kazakhstan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aribekkuu.github.io/">
 <meta name="theme-color" content="#f2f3f0">
@@ -32,6 +32,10 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+html{background:var(--ground)}
+body{background:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 85%)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:50}
@@ -58,6 +62,8 @@ a{color:inherit}
 .btn.main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .btn.main:hover{box-shadow:0 6px 0 -2px #142a9c}
 .btn svg{width:18px;height:18px}
+.btn.icon{width:48px;padding:0}
+.btn.icon svg{width:20px;height:20px}
 
 /* hero */
 .hero{min-height:min(calc(100svh - 68px),940px);display:flex;align-items:center;padding:40px 0 56px;position:relative}
@@ -74,9 +80,11 @@ a{color:inherit}
 /* detection boxes */
 .det{position:absolute;pointer-events:none;border:2.5px solid var(--box);border-radius:3px;opacity:0;transition:opacity .25s}
 .det.on{opacity:1}
-.det i{position:absolute;left:-2.5px;bottom:100%;background:var(--box);color:var(--ink);font:500 12px/1 var(--mono);padding:5px 7px 4px;white-space:nowrap;border-radius:3px 3px 0 0}
+.det i{position:absolute;left:-2.5px;bottom:100%;background:var(--box);color:var(--ink);font:500 13px/1 var(--mono);letter-spacing:0;font-variation-settings:normal;font-style:normal;padding:5px 7px 4px;white-space:nowrap;border-radius:3px 3px 0 0}
 .det.below i{bottom:auto;top:100%;border-radius:0 0 3px 3px;padding:4px 7px 5px}
 .det.scan{animation:lock .9s cubic-bezier(.2,.8,.2,1) both}
+.det.relock{animation:relock .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes relock{0%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes lock{0%{transform:scale(1.35);opacity:0}40%{opacity:1}70%{transform:scale(.98)}100%{transform:scale(1);opacity:1}}
 .crosshair{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .crosshair::before,.crosshair::after{content:"";position:absolute;background:color-mix(in srgb,var(--ink) 14%,transparent);opacity:0;transition:opacity .3s}
@@ -143,7 +151,7 @@ h2{font-weight:750;font-variation-settings:"wdth" 118;font-size:clamp(34px,4.6vw
 @media(max-width:720px){.xp{grid-template-columns:1fr}.xp .what{border-top:0;padding-top:0}.xp .when{padding-bottom:6px}}
 
 /* stack */
-.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1.5px solid var(--ink)}
 .stack div{padding:24px 24px 24px 0}
 .stack h3{font-size:16px;font-weight:700;margin:0 0 10px}
 .stack p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
@@ -161,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:520px){
   .wrap{padding:0 20px}
   section.band{padding:88px 0}
-  .hero .acts .btn,.contact .acts .btn{width:100%}
+  .hero .acts .btn:not(.icon),.contact .acts .btn{width:100%}
   .tg{padding:14px}
 }
 
@@ -177,7 +185,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#projects">Skip to projects</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -187,9 +197,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     </a>
     <nav aria-label="Sections">
       <ul>
-        <li><a href="#work">Projects</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#stack">Stack</a></li>
+        <li><a href="#stack">Tools</a></li>
         <li><a class="cta" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
@@ -200,59 +210,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <section class="hero" id="top">
   <div class="crosshair" aria-hidden="true"></div>
   <div class="wrap enter">
-    <p class="where">Computer vision engineer in Almaty, Kazakhstan</p>
+    <p class="where">Engineer from Almaty, Kazakhstan</p>
     <h1><span id="n1">aribekkuu</span></h1>
-    <p class="lede">I train models that find faces, check ID documents and run on low-power chips. When the model works, I wrap it in an API or an agent that keeps running after I close the laptop.</p>
+    <p class="lede">I build the whole thing: train the model, write the back end, ship the front end, dig through the data and, if it comes to that, wire the hardware. Machine learning, computer vision, web, data science and electrical work.</p>
     <div class="acts">
       <a class="btn main" href="#work">See my projects</a>
       <a class="btn" href="https://github.com/aribekkuu" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub profile</a>
+        GitHub</a>
+      <a class="btn icon" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <!--SOCIAL-->
     </div>
     <div class="facts">
-      <span><b>Biometric Vision</b>, face and document ML</span>
-      <span><b>Hailo</b>, edge vision models</span>
-      <span><b>KBTU</b>, Automation and Control, 2027</span>
+      <span><b>ML</b> and <b>computer vision</b></span>
+      <span><b>Back end</b> and <b>front end</b></span>
+      <span><b>Data science</b></span>
+      <span><b>Electrical</b> and <b>automation</b></span>
     </div>
   </div>
 </section>
 
-<section class="band dark" id="work" aria-labelledby="feat-h">
-  <div class="wrap feat">
-    <div>
-      <h2 id="feat-h">A news desk that never sleeps</h2>
-      <p>My Telegram bot reads 76 news feeds every five minutes across eleven topics. Wire services and major business papers get through instantly. A story four outlets agree on is flagged as breaking.</p>
-      <p>Then a Gemini agent decides whether the story deserves a post on X. If it does, I get two drafts and a thread with copy buttons. Quotes are added only when they fit and only after the bot finds them on Wikiquote.</p>
-      <ul>
-        <li><span>Runs on</span>Docker on my own laptop, around the clock</li>
-        <li><span>Built with</span>Python standard library, Gemini API, Telegram Bot API</li>
-        <li><span>Costs</span>Nothing: free API tier with model rotation</li>
-      </ul>
-    </div>
-    <div class="tg" aria-label="Example of a post idea message from the bot">
-      <div class="tg-top"><div class="tg-ava" aria-hidden="true">X</div><div><b>Post writer</b><small>bot</small></div></div>
-      <div class="msg">
-        <div class="h">✍️ Worth a post: breaking</div>
-        <div>Chipmaker unveils a 2 nm accelerator for on-device AI</div>
-        <div class="why">💡 Hardware moves the edge AI story forward; your audience follows it.</div>
-        <div class="lbl">Expert take</div>
-        <pre>On-device inference just got a lot cheaper. The interesting part isn't the node, it's the memory bandwidth per watt.</pre>
-        <div class="lbl">Informal take</div>
-        <pre>your next phone is going to run models you currently pay an API for. wild.</pre>
-        <div class="kbd" role="group" aria-label="Copy buttons">
-          <button type="button" data-copy="On-device inference just got a lot cheaper. The interesting part isn't the node, it's the memory bandwidth per watt.">Copy 1</button>
-          <button type="button" data-copy="your next phone is going to run models you currently pay an API for. wild.">Copy 2</button>
-          <button type="button" data-copy="Thread 1/3">Thread</button>
-        </div>
-        <div class="tg-time">09:41</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="projects" aria-labelledby="proj-h">
   <div class="wrap">
-    <h2 id="proj-h">Other projects</h2>
+    <h2 id="proj-h">Projects</h2>
     <p class="intro">Vision, speech and robotics work, each with what goes in and what comes out.</p>
     <div class="plist">
       <article class="prow">
@@ -315,10 +296,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </section>
 
-<section class="band" id="experience" aria-labelledby="xp-h" style="padding-top:40px">
+<section class="band" id="experience" aria-labelledby="xp-h" >
   <div class="wrap">
-    <h2 id="xp-h">Where I worked and studied</h2>
-    <p class="intro">Four years of wiring and air conditioning came before machine learning. That is why I test models on real hardware, not only in a notebook.</p>
+    <h2 id="xp-h">Experience</h2>
     <div class="xp">
       <div class="when">Nov 2025 to Feb 2026</div>
       <div class="what"><h3>ML engineer, back end</h3><div class="org">Biometric Vision Inc., Almaty</div>
@@ -339,23 +319,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </section>
 
-<section class="band" id="stack" aria-labelledby="stack-h" style="padding-top:40px">
+<section class="band" id="stack" aria-labelledby="stack-h" >
   <div class="wrap">
-    <h2 id="stack-h">Tools I use</h2>
-    <p class="intro">Vision first, then what it takes to put a model in front of people.</p>
+    <h2 id="stack-h">Tools</h2>
     <div class="stack">
-      <div><h3>Vision</h3><p>Face detection and verification, document checks, classification, detection, tracking, hand gestures</p></div>
-      <div><h3>Models</h3><p>PyTorch, TensorFlow, Keras, ONNX, YOLO, OpenCV, MediaPipe, Whisper</p></div>
-      <div><h3>Back end and agents</h3><p>Python, FastAPI, PostgreSQL, MongoDB, Docker, Gemini API, Google ADK</p></div>
-      <div><h3>Hardware side</h3><p>ROS, PLC, SCADA, microcontrollers, C++, Java, JavaScript</p></div>
+      <div><h3>ML and vision</h3><p>PyTorch, TensorFlow, Keras, ONNX, YOLO, OpenCV, MediaPipe, Whisper, DeepFace</p></div>
+      <div><h3>Back end and agents</h3><p>Python, FastAPI, PostgreSQL, MongoDB, Docker, WebSockets, Gemini API, Google ADK</p></div>
+      <div><h3>Front end</h3><p>JavaScript, React, Vue.js, HTML, CSS, Streamlit, Reflex</p></div>
+      <div><h3>Data science</h3><p>pandas, NumPy, scikit-learn, Jupyter, dataset prep, error analysis</p></div>
+      <div><h3>Electrical and automation</h3><p>Wiring, HVAC, PLC, SCADA, ROS, microcontrollers, AutoCAD, C++</p></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="c-h">
   <div class="wrap">
-    <h2 id="c-h">Need a model that sees?</h2>
-    <p class="intro">I am open to machine learning and computer vision roles, internships and project work.</p>
+    <h2 id="c-h">Have something to build?</h2>
+    <p class="intro">Open to roles, internships and projects in ML, computer vision, back end, front end and data.</p>
     <div class="acts">
       <button class="btn main" id="mail" type="button" data-u="alibekzhazit05" data-d="gmail.com">Copy my email</button>
       <a class="btn" href="https://linkedin.com/in/alibek-zhazit" target="_blank" rel="noopener">Message me on LinkedIn</a>
@@ -374,7 +354,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // detection boxes around the name: the one orchestrated moment
-  var targets = [['n1','cv_engineer 0.97']];
+  var targets = [['n1','ml_engineer 0.98']];
+  var classes = ['ml_engineer 0.98','cv_engineer 0.97','backend 0.96','frontend 0.95','data_scientist 0.96','electrical_engineer 0.94','full_stack 0.99'];
   var boxes = targets.map(function(t, i){
     var el = document.getElementById(t[0]);
     var b = document.createElement('div');
@@ -386,10 +367,69 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       var label = t[1], k = 0, lab = b.firstChild;
       if (reduce) { lab.textContent = label; return; }
       var iv = setInterval(function(){ lab.textContent = label.slice(0, ++k); if (k >= label.length) clearInterval(iv); }, 35);
+      var c = 0;
+      setInterval(function(){
+        if (document.hidden) return;
+        c = (c + 1) % classes.length; var t = classes[c], j = 0;
+        b.classList.remove('scan','relock'); void b.offsetWidth; b.classList.add('relock');
+        var tv = setInterval(function(){ lab.textContent = t.slice(0, ++j); if (j >= t.length) clearInterval(tv); }, 28);
+      }, 2600);
     }, reduce ? 0 : 700 + i * 450);
     return b;
   });
   boxes.forEach(function(b){ b.style.inset = '-0.04em -0.08em -0.02em -0.08em'; });
+
+
+  // living background: drifting nodes, links, pointer pull, occasional detection boxes
+  (function(){
+    var cv = document.getElementById('bg'), ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+    var W, H, pts = [], boxes = [], mouse = {x:-1e4, y:-1e4}, last = 0;
+    var labels = ['model','api','tensor','pcb','query','ui','sensor','vector','plc','frame'];
+    function size(){
+      W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.min(110, Math.round(W*H/14000)); pts = [];
+      for (var i=0;i<n;i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28, r:Math.random()*1.6+1});
+    }
+    function spawn(){
+      var p = pts[Math.floor(Math.random()*pts.length)];
+      boxes.push({p:p, t:0, s:26+Math.random()*30, l:labels[Math.floor(Math.random()*labels.length)]+' '+(0.8+Math.random()*.19).toFixed(2)});
+    }
+    function frame(ts){
+      var dt = Math.min(50, ts - last || 16); last = ts;
+      ctx.clearRect(0,0,W,H);
+      var i, j, p, q, dx, dy, d, L = 130;
+      for (i=0;i<pts.length;i++){
+        p = pts[i];
+        if (!reduce){ p.x += p.vx*dt/16; p.y += p.vy*dt/16; }
+        if (p.x<-20) p.x=W+20; if (p.x>W+20) p.x=-20; if (p.y<-20) p.y=H+20; if (p.y>H+20) p.y=-20;
+        dx = mouse.x-p.x; dy = mouse.y-p.y; d = Math.sqrt(dx*dx+dy*dy);
+        if (d<180){ if(!reduce){ p.x += dx*.004; p.y += dy*.004; }
+          ctx.strokeStyle='rgba(35,64,230,'+(0.28*(1-d/180))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+        for (j=i+1;j<pts.length;j++){
+          q = pts[j]; dx=p.x-q.x; dy=p.y-q.y; d=dx*dx+dy*dy;
+          if (d<L*L){ d=Math.sqrt(d); ctx.strokeStyle='rgba(18,20,23,'+(0.11*(1-d/L))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+        }
+        ctx.fillStyle='rgba(18,20,23,.32)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+      }
+      for (i=boxes.length-1;i>=0;i--){
+        var b = boxes[i]; b.t += dt;
+        var life = 2600, k = b.t/life; if (k>=1){ boxes.splice(i,1); continue; }
+        var a = k<.15 ? k/.15 : k>.8 ? (1-k)/.2 : 1, grow = k<.15 ? 1.6-0.6*(k/.15) : 1, s = b.s*grow;
+        ctx.globalAlpha = a*.9; ctx.strokeStyle = '#f5c400'; ctx.lineWidth = 2;
+        ctx.strokeRect(b.p.x-s/2, b.p.y-s/2, s, s);
+        ctx.font = '500 11px "JetBrains Mono",monospace'; var tw = ctx.measureText(b.l).width;
+        ctx.fillStyle = '#f5c400'; ctx.fillRect(b.p.x-s/2-1, b.p.y-s/2-16, tw+10, 16);
+        ctx.fillStyle = '#121417'; ctx.fillText(b.l, b.p.x-s/2+4, b.p.y-s/2-4);
+        ctx.globalAlpha = 1;
+      }
+      if (!reduce && boxes.length<3 && Math.random()<dt/900) spawn();
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', function(e){ mouse.x=e.clientX; mouse.y=e.clientY; }, {passive:true});
+    document.addEventListener('pointerleave', function(){ mouse.x=mouse.y=-1e4; });
+    if (reduce) frame(16); else requestAnimationFrame(frame);
+  })();
 
   // crosshair follows the pointer in the hero
   var hero = document.querySelector('.hero'), ch = hero.querySelector('.crosshair');
