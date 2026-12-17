@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alibek Zhazit, computer vision engineer</title>
-<meta name="description" content="Alibek Zhazit builds face recognition, document verification and edge vision models, and AI agents that run around the clock. Almaty, Kazakhstan.">
-<meta property="og:title" content="Alibek Zhazit, computer vision engineer">
+<title>aribekkuu, computer vision engineer</title>
+<meta name="description" content="aribekkuu builds face recognition, document verification and edge vision models, and AI agents that run around the clock. Almaty, Kazakhstan.">
+<meta property="og:title" content="aribekkuu, computer vision engineer">
 <meta property="og:description" content="Face recognition, document verification, edge vision models and AI agents. Almaty, Kazakhstan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aribekkuu.github.io/">
@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
@@ -181,9 +181,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Alibek Zhazit, home">
+    <a class="mark" href="#top" aria-label="aribekkuu, home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121417"/><path d="M7 7h6M7 7v6M25 7h-6M25 7v6M7 25h6M7 25v-6M25 25h-6M25 25v-6" stroke="#f5c400" stroke-width="2.4" fill="none"/></svg>
-      Alibek Zhazit
+      aribekkuu
     </a>
     <nav aria-label="Sections">
       <ul>
@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="crosshair" aria-hidden="true"></div>
   <div class="wrap enter">
     <p class="where">Computer vision engineer in Almaty, Kazakhstan</p>
-    <h1><span id="n1">Alibek</span><br><span id="n2">Zhazit</span></h1>
+    <h1><span id="n1">aribekkuu</span></h1>
     <p class="lede">I train models that find faces, check ID documents and run on low-power chips. When the model works, I wrap it in an API or an agent that keeps running after I close the laptop.</p>
     <div class="acts">
       <a class="btn main" href="#work">See my projects</a>
@@ -366,7 +366,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Alibek Zhazit, Almaty</span><span>Made by hand, deployed on GitHub Pages</span></div>
+  <div class="wrap"><span>© 2026 aribekkuu, Almaty</span><span>Made by hand, deployed on GitHub Pages</span></div>
 </footer>
 
 <script>
@@ -374,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // detection boxes around the name: the one orchestrated moment
-  var targets = [['n1','person 0.99'],['n2','cv_engineer 0.97']];
+  var targets = [['n1','cv_engineer 0.97']];
   var boxes = targets.map(function(t, i){
     var el = document.getElementById(t[0]);
     var b = document.createElement('div');
